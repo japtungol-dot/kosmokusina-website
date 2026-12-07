@@ -55,15 +55,21 @@ if(car){
   let idx = 0;
   function go(i){
     idx = (i + cards.length) % cards.length;                  // wraps around at both ends
-    car.scrollTo({ left: cards[idx].offsetLeft - car.offsetLeft, behavior: "smooth" });
+    const c = cards[idx];
+    car.scrollTo({ left: c.offsetLeft - (car.clientWidth - c.offsetWidth) / 2, behavior: "smooth" });
   }
   function sync(){
     const mid = car.scrollLeft + car.clientWidth / 2;
+    let best = 0, bestDist = Infinity;
     cards.forEach((c, i) => {
-      if(mid >= c.offsetLeft - car.offsetLeft && mid < c.offsetLeft - car.offsetLeft + c.offsetWidth) idx = i;
+      const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid);
+      if(d < bestDist){ bestDist = d; best = i; }
     });
+    idx = best;
+    cards.forEach((c, i) => c.classList.toggle("active", i === idx));
     dots.forEach((d, i) => d.classList.toggle("on", i === idx));
   }
+  cards.forEach((c, i) => c.addEventListener("click", () => { if(i !== idx) go(i); }));
   car.addEventListener("scroll", () => requestAnimationFrame(sync));
   document.querySelector(".arrow.prev").addEventListener("click", () => go(idx - 1));
   document.querySelector(".arrow.next").addEventListener("click", () => go(idx + 1));

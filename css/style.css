@@ -46,18 +46,19 @@ a{color:inherit;text-decoration:none}
 /* ---------- markets carousel ---------- */
 .markets{padding:80px 0 60px;text-align:center}
 .markets h2{font-size:1.05rem;font-weight:600}
-.carousel-wrap{position:relative;max-width:var(--maxw);margin:28px auto 0;padding:0 24px}
-.carousel{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 2px}
+.carousel-wrap{position:relative;margin:36px 0 0;padding:0}
+.carousel{--cw:min(54vw,980px);--gap:clamp(12px,1.4vw,24px);position:relative;display:flex;gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px calc((100% - var(--cw)) / 2) 14px}
 .carousel::-webkit-scrollbar{display:none}
-.market-card{flex:0 0 100%;scroll-snap-align:center;text-align:center}
+.market-card{flex:0 0 var(--cw);display:flex;flex-direction:column;scroll-snap-align:center;text-align:center;opacity:.3;transition:opacity .45s ease;cursor:pointer}
+.market-card.active{opacity:1;cursor:default}
 .market-card .kicker{font-weight:600;font-size:1.2rem;margin-bottom:8px}
-.market-card h3{font-size:clamp(1.5rem,3vw,2rem);font-weight:600;margin-bottom:14px;line-height:1.2}
-.market-card p{color:#4b5563;font-size:1.05rem;line-height:1.65;max-width:680px;margin:0 auto 28px;text-align:justify;text-justify:inter-word;hyphens:manual}
-.market-card .photo{height:min(34vw,340px);border-radius:var(--radius);margin:0 auto;max-width:680px;box-shadow:0 10px 40px rgba(0,0,0,.12)}
+.market-card h3{font-size:clamp(1.5rem,3vw,2.2rem);font-weight:600;margin-bottom:26px;line-height:1.2}
+.market-card p{color:#4b5563;font-size:1.05rem;line-height:1.65;width:88%;margin:0 auto 44px;flex:1 1 auto;text-align:justify;text-justify:inter-word;hyphens:manual}
+.market-card .photo{aspect-ratio:16/9;width:100%;border-radius:var(--radius);margin:0 auto}
 .arrow{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:#fff;
   box-shadow:0 4px 16px rgba(0,0,0,.18);cursor:pointer;font-size:1.2rem;z-index:5}
 .arrow:hover{background:var(--orange);color:#fff}
-.arrow.prev{left:0}.arrow.next{right:0}
+.arrow.prev{left:20px}.arrow.next{right:20px}
 .dots{display:flex;gap:8px;justify-content:center;margin-top:20px}
 .dots button{width:9px;height:9px;border-radius:50%;border:0;background:#c5c8ce;cursor:pointer}
 .dots button.on{background:var(--orange)}
@@ -159,7 +160,10 @@ a{color:inherit;text-decoration:none}
   .farm .photo{width:100%}
   .pay .pay-grid{grid-template-columns:1fr;justify-items:center;text-align:left}
   .arrow{width:38px;height:38px}
-  .arrow.prev{left:6px}.arrow.next{right:6px}
+  .carousel{--cw:84vw}
+  .market-card p{width:94%}
+  .arrow{top:auto;bottom:86px;transform:none}
+  .arrow.prev{left:8px}.arrow.next{right:8px}
   .co-grid>*{min-width:0}
   .row2{grid-template-columns:1fr}
   .field input,.field select,.field textarea{width:100%;min-width:0}
