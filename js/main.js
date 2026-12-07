@@ -1,17 +1,19 @@
-/* ===== CONFIG: change these two lines when you connect your services ===== */
-const SIGNUP_ENDPOINT = "https://formspree.io/f/YOUR_SIGNUP_FORM_ID";   // email signup
-const ORDER_ENDPOINT  = "https://formspree.io/f/YOUR_ORDER_FORM_ID";    // preorder requests
-/* ========================================================================= */
+/* ===== CONFIG: edit these values ===== */
+const SHEETS_ENDPOINT = "PASTE_YOUR_APPS_SCRIPT_URL_HERE";  // Google Apps Script web app URL (see apps-script/SETUP.md)
+const PRICE           = 339;                                 // price per pouch in PHP
+const GCASH_NUMBER    = "09XX XXX XXXX";                     // your GCash number
+const GCASH_NAME      = "Kosmokusina";                       // name on the GCash account
+/* ====================================== */
 
-// Reusable JSON form poster
-async function postForm(url, data){
-  const res = await fetch(url, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", "Accept": "application/json" },
-    body: JSON.stringify(data)
-  });
-  if(!res.ok) throw new Error("Request failed");
-  return res;
+const sheetsReady = () => !SHEETS_ENDPOINT.includes("PASTE_YOUR");
+
+// Sends a row to Google Sheets through the Apps Script web app.
+// Apps Script doesn't allow reading the reply from another site, so we send with no-cors:
+// a network failure still throws, but we can't read the script's own response.
+async function sendToSheet(type, data){
+  if(!sheetsReady()) throw new Error("not configured");
+  const body = new URLSearchParams({ type, ...data });
+  await fetch(SHEETS_ENDPOINT, { method: "POST", mode: "no-cors", body });
 }
 
 /* ---------- email signup ---------- */
@@ -26,13 +28,12 @@ document.querySelectorAll("form[data-signup]").forEach(form => {
     }
     const btn = form.querySelector("button"); btn.disabled = true;
     try{
-      if(SIGNUP_ENDPOINT.includes("YOUR_SIGNUP_FORM_ID")) throw new Error("not configured");
-      await postForm(SIGNUP_ENDPOINT, { email, source: "kosmokusina-website" });
+      await sendToSheet("signup", { email, source: "kosmokusina-website" });
       msg.textContent = "You're on the list. See you in orbit!"; msg.className = "form-msg ok";
       form.reset();
     }catch(err){
       msg.textContent = err.message === "not configured"
-        ? "Signup isn't connected yet (set SIGNUP_ENDPOINT in js/main.js)."
+        ? "Signup isn't connected yet (set SHEETS_ENDPOINT in js/main.js)."
         : "Something went wrong. Please try again.";
       msg.className = "form-msg err";
     }finally{ btn.disabled = false; }
@@ -87,35 +88,36 @@ tabs.forEach(t => t.addEventListener("click", () => {
   copy.textContent = techCopy[t.textContent.trim()];
 }));
 
-/* ---------- checkout ---------- */
+/* ---------- checkout (GCash) ---------- */
 const co = document.getElementById("checkout-form");
 if(co){
-  const PRICE = 0, SHIP = 0;                     // TODO: set your real price and shipping
   const qtyEl = document.getElementById("qty");
-  const fmt = n => "₱" + n.toLocaleString("en-PH", { minimumFractionDigits: 2 });
-  function totals(){
-    const q = +qtyEl.textContent;
-    document.getElementById("sub").textContent = fmt(PRICE * q);
-    document.getElementById("ship").textContent = fmt(SHIP);
-    document.getElementById("total").textContent = fmt(PRICE * q + SHIP);
+  const fmt = n => "₱" + n.toLocaleString("en-PH", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const total = () => PRICE * +qtyEl.textContent;
+  function render(){
+    document.getElementById("sub").textContent = fmt(total());
+    document.getElementById("total").textContent = fmt(total());
+    document.getElementById("pay-amount").textContent = fmt(total());
   }
-  document.getElementById("minus").addEventListener("click", () => { qtyEl.textContent = Math.max(1, +qtyEl.textContent - 1); totals(); });
-  document.getElementById("plus").addEventListener("click", () => { qtyEl.textContent = Math.min(20, +qtyEl.textContent + 1); totals(); });
-  totals();
+  document.getElementById("gcash-num").textContent = GCASH_NUMBER;
+  document.getElementById("gcash-name").textContent = GCASH_NAME;
+  document.getElementById("minus").addEventListener("click", () => { qtyEl.textContent = Math.max(1, +qtyEl.textContent - 1); render(); });
+  document.getElementById("plus").addEventListener("click", () => { qtyEl.textContent = Math.min(20, +qtyEl.textContent + 1); render(); });
+  render();
 
   const msg = document.getElementById("co-msg");
   co.addEventListener("submit", async e => {
     e.preventDefault();
     const data = Object.fromEntries(new FormData(co));
     data.quantity = +qtyEl.textContent;
+    data.total = total();
     const btn = co.querySelector("button[type=submit]"); btn.disabled = true;
     try{
-      if(ORDER_ENDPOINT.includes("YOUR_ORDER_FORM_ID")) throw new Error("not configured");
-      await postForm(ORDER_ENDPOINT, data);
-      co.innerHTML = "<h2>Thank you!</h2><p>Your preorder request is in. We'll email you shortly with payment details.</p>";
+      await sendToSheet("order", data);
+      co.innerHTML = "<h2>Thank you!</h2><p style='margin-top:12px'>We've received your preorder and will confirm by email once we verify your GCash payment.</p>";
     }catch(err){
       msg.textContent = err.message === "not configured"
-        ? "Orders aren't connected yet (set ORDER_ENDPOINT in js/main.js)."
+        ? "Orders aren't connected yet (set SHEETS_ENDPOINT in js/main.js)."
         : "Something went wrong. Please try again.";
       msg.className = "form-msg err"; btn.disabled = false;
     }

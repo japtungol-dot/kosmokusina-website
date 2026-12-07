@@ -10,7 +10,7 @@
 
 <header class="site-header">
   <nav>
-    <a href="index.html" class="logo-mark" aria-label="Kosmokusina home"></a>
+    <a href="index.html" class="logo-mark" aria-label="Kosmokusina home"><img src="/assets/logo.png" alt="Kosmokusina logo" onerror="this.parentNode.classList.add('nologo');this.remove()"></a>
     <a href="checkout.html">Shop</a>
     <a href="index.html#technology">Explore</a>
   </nav>
@@ -33,20 +33,35 @@
       </div>
       <div class="field"><label for="address">Delivery address</label><input id="address" name="address" required autocomplete="street-address"></div>
       <div class="field"><label for="notes">Notes (optional)</label><textarea id="notes" name="notes" rows="3"></textarea></div>
-      <button class="btn dark" type="submit" style="width:100%;margin-top:8px">Place preorder</button>
+
+      <div class="pay">
+        <h2><span class="gcash">GCash</span> Pay with GCash</h2>
+        <div class="pay-grid">
+          <img class="qr" src="/assets/gcash-qr.png" alt="GCash QR code" onerror="this.classList.add('missing');this.closest('.pay-grid').style.gridTemplateColumns='1fr'">
+          <ol>
+            <li>Open GCash and send <span class="amount" id="pay-amount"></span> to <span class="num" id="gcash-num"></span> (<span id="gcash-name"></span>).</li>
+            <li>Copy the <b>reference number</b> from your GCash receipt.</li>
+            <li>Paste it below, then place your preorder.</li>
+          </ol>
+        </div>
+        <div class="field" style="margin-top:16px"><label for="gcash_ref">GCash reference number</label>
+          <input id="gcash_ref" name="gcash_ref" required inputmode="numeric" autocomplete="off" minlength="8" placeholder="e.g. 1234567890123"></div>
+      </div>
+
+      <button class="btn dark" type="submit" style="width:100%;margin-top:18px">Place preorder</button>
       <p class="form-msg" id="co-msg" role="status" aria-live="polite"></p>
-      <p class="note">No payment is taken on this page yet. We'll email you payment details to confirm your order.</p>
+      <p class="note">We confirm your order by email once we verify your GCash payment. Shipping is quoted separately based on your address.</p>
     </form>
 
     <aside class="panel">
       <h2>Order summary</h2>
-      <div class="order-thumb ph" style="--img:url(/assets/adobo-product.png);background-size:contain;background-repeat:no-repeat;background-color:#fff"></div>
+      <img class="order-thumb" src="/assets/adobo-cutout.png" alt="Space Adobo">
       <div class="line"><span>Space Adobo pouch</span>
         <span class="qty"><button type="button" id="minus" aria-label="Decrease">−</button><b id="qty">1</b><button type="button" id="plus" aria-label="Increase">+</button></span>
       </div>
       <div class="line"><span>Subtotal</span><span id="sub"></span></div>
-      <div class="line"><span>Shipping</span><span id="ship"></span></div>
-      <div class="line total"><span>Total</span><span id="total"></span></div>
+      <div class="line"><span>Shipping</span><span id="ship">Quoted after order</span></div>
+      <div class="line total"><span>Total to pay now</span><span id="total"></span></div>
     </aside>
   </div>
 </main>

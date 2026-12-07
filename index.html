@@ -11,7 +11,7 @@
 
 <header class="site-header">
   <nav>
-    <a href="index.html" class="logo-mark" aria-label="Kosmokusina home"></a>
+    <a href="index.html" class="logo-mark" aria-label="Kosmokusina home"><img src="/assets/logo.png" alt="Kosmokusina logo" onerror="this.parentNode.classList.add('nologo');this.remove()"></a>
     <a href="checkout.html">Shop</a>
     <a href="#technology">Explore</a>
   </nav>
@@ -20,14 +20,14 @@
 </header>
 
 <section class="hero">
-  <div class="ph" style="--img:url(/assets/hero-astronaut.jpg)"></div>
-  <h1>kosm<span class="sun">✺</span>kusina</h1>
+  <h1 class="sr-only">kosmokusina</h1>
+  <img src="/assets/hero-astronaut.jpg" alt="kosmokusina: an astronaut working on equipment">
 </section>
 
 <section class="adobo">
   <div class="ghost" aria-hidden="true">adobo</div>
-  <div class="product" style="--img:url(/assets/adobo-product.png)" role="img" aria-label="Freeze-dried adobo with garlic and peppercorns"></div>
-  <div style="height:clamp(120px,22vw,260px)"></div>
+  <img class="product" src="/assets/adobo-hero.png" alt="Freeze-dried adobo with garlic and peppercorns" onerror="this.onerror=null;this.src='/assets/adobo-cutout.png'">
+  <div style="height:clamp(110px,12vw,180px)"></div>
   <a class="btn" href="checkout.html">Preorder</a>
   <p class="tagline">We're sending the Filipino food you love to space.</p>
 </section>
@@ -44,23 +44,24 @@
       </article>
       <article class="market-card">
         <div class="kicker">Emergency Preparedness</div>
-        <h3>A real meal when the typhoon hits</h3>
-        <p>Long shelf life and no refrigeration needed. Keep a pouch in your go-bag so your family has a warm, familiar meal when the power is out.</p>
+        <h3>Be ready when it matters</h3>
+        <p>A comforting meal goes a long way. Space adobo is easy to store that can last as long as you need. Stock up for emergencies.</p>
         <div class="photo ph" style="--img:url(/assets/market-emergency.jpg)"></div>
       </article>
       <article class="market-card">
         <div class="kicker">Students and Night Shifts</div>
         <h3>Home-cooked comfort in minutes</h3>
-        <p>Just add hot water. Nutritious Filipino food for late study nights and long shifts, without the cooking or the cleanup.</p>
+        <p>From busy mornings to back-to-back plans, enjoy delicious, convenient meals that fit your schedule. Spend less time figuring out what to eat and more time doing what matters.</p>
         <div class="photo ph" style="--img:url(/assets/market-students.jpg)"></div>
       </article>
       <article class="market-card">
-        <div class="kicker">Travelers and Overseas Filipinos</div>
-        <h3>A taste of home, anywhere</h3>
-        <p>Lightweight and travel-friendly. Bring the flavors you miss wherever you go.</p>
+        <div class="kicker">Nutritious family meals</div>
+        <h3>Even superwomen deserve a break.</h3>
+        <p>You take care of everyone. Let us take care of dinner. Enjoy delicious, satisfying meals in just 10 minutes so you can spend less time in the kitchen and more time doing what you love.</p>
         <div class="photo ph" style="--img:url(/assets/market-travel.jpg)"></div>
       </article>
     </div>
+    <button class="arrow next" aria-label="Next">&#8594;</button>
     <div class="dots" aria-hidden="true"></div>
   </div>
 </section>
@@ -86,7 +87,7 @@
   <div class="wrap">
     <h2 style="text-align:right;font-size:1.3rem;margin-bottom:24px">Explore the Technology</h2>
     <div class="grid">
-      <div class="card"><div class="ph" style="--img:url(/assets/adobo-product.png);background-size:contain;background-repeat:no-repeat;background-color:#fff"></div></div>
+      <div class="card"><img src="/assets/adobo-cutout.png" alt="Freeze-dried adobo chicken slice"></div>
       <div>
         <div class="tabs">
           <button class="on">Freeze-drying</button><button>Rehydration</button><button>Shelf-life</button><button>Sustainability</button>
