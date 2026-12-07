@@ -65,14 +65,17 @@ a{color:inherit;text-decoration:none}
 
 /* ---------- farm to space ---------- */
 .farm{padding:80px 0}
-.farm .grid{display:grid;grid-template-columns:1fr 1.55fr;gap:64px;align-items:stretch;max-width:1080px;margin:0 auto;padding:0 24px}
-.farm .left{display:flex;flex-direction:column;justify-content:center;gap:26px;padding:2px 0 4px}
-.farm h2{font-size:clamp(1.7rem,2.6vw,2.2rem);line-height:1.25;color:#444;font-weight:600}
-.farm .left p{color:#4b5563;font-size:1rem;line-height:1.65;margin:0;padding-top:18px;border-top:2px solid var(--orange);text-wrap:pretty}
-.farm .label{color:var(--orange);font-weight:700;font-size:1.05rem;margin-bottom:10px}
-.farm .photo{aspect-ratio:16/9;border-radius:10px;position:relative;width:100%;overflow:hidden}
-.farm .tag{position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.94);padding:8px 16px;border-radius:999px;font-size:.82rem;line-height:1.3;box-shadow:0 4px 16px rgba(0,0,0,.15)}
-.farm .quote{font-size:1rem;line-height:1.65;font-weight:600;color:#444;text-align:justify;text-wrap:pretty;margin-top:16px}
+.farm .grid{display:grid;grid-template-columns:1fr 1.5fr;column-gap:0;align-items:start;max-width:1080px;margin:0 auto;padding:0 24px}
+.farm .kicker-bar{grid-column:1/-1;border-top:3px solid #1f2328;border-bottom:1px solid #1f2328;padding:9px 0;margin-bottom:28px;color:var(--orange);font-weight:700;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase}
+.farm .left{padding-right:40px}
+.farm h2{font-family:Georgia,'Times New Roman',serif;font-size:clamp(2rem,3.4vw,2.9rem);line-height:1.08;color:#1f2328;font-weight:700;letter-spacing:-.01em;padding-bottom:18px;margin:0 0 18px;border-bottom:1px solid #1f2328}
+.farm .left p{color:#3d4450;font-size:1rem;line-height:1.7;margin:0;text-align:justify;hyphens:auto;text-wrap:pretty}
+.farm .left p::first-letter{font-family:Georgia,'Times New Roman',serif;float:left;font-size:3.4em;line-height:.82;padding:4px 8px 0 0;font-weight:700;color:#1f2328}
+.farm .right{border-left:1px solid #b9bdc5;padding-left:40px}
+.farm .photo{aspect-ratio:16/9;border-radius:2px;position:relative;width:100%;overflow:hidden}
+.farm .caption{margin-top:8px;font-size:.82rem;font-style:italic;color:#4b5563;border-bottom:1px solid #d6d9de;padding-bottom:12px}
+.farm .caption b{font-style:normal;color:#1f2328}
+.farm .quote{font-size:1rem;line-height:1.7;font-weight:600;color:#2b3038;text-align:justify;text-wrap:pretty;margin-top:16px}
 .center{text-align:center;margin-top:56px}
 
 /* ---------- technology ---------- */
@@ -158,7 +161,8 @@ a{color:inherit;text-decoration:none}
   .header-cta{display:none}
   .farm .grid,.tech .grid,.co-grid{grid-template-columns:1fr}
   .copyright{position:static;margin-top:24px}
-  .farm .photo{width:100%}
+  .farm .left{padding-right:0;margin-bottom:28px}
+  .farm .right{border-left:0;padding-left:0}
   .pay .pay-grid{grid-template-columns:1fr;justify-items:center;text-align:left}
   .arrow{width:38px;height:38px}
   .carousel{--cw:84vw}
