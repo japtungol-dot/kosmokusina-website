@@ -1,7 +1,7 @@
 /* ===== CONFIG: edit these values ===== */
 const SHEETS_ENDPOINT = "PASTE_YOUR_APPS_SCRIPT_URL_HERE";  // Google Apps Script web app URL (see apps-script/SETUP.md)
 const PRICE           = 339;                                 // price per pouch in PHP
-const GCASH_NUMBER    = "09XX XXX XXXX";                     // your GCash number
+const GCASH_NUMBER    = "0966 659 1020";                     // your GCash number
 const GCASH_NAME      = "Kosmokusina";                       // name on the GCash account
 /* ====================================== */
 

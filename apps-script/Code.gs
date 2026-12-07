@@ -1,9 +1,10 @@
 /**
  * Kosmokusina: receives signups and preorders from the website and writes them to this Google Sheet.
+ * Signups go into your existing waitlist tab; preorders go into a new "Orders" tab.
  * Setup steps are in SETUP.md.
  */
-const SIGNUP_HEADERS = ["Timestamp", "Email", "Source"];
-const ORDER_HEADERS  = ["Timestamp", "Name", "Email", "Phone", "City", "Address", "Notes", "Quantity", "Total (PHP)", "GCash reference", "Status"];
+const WAITLIST_GID  = 597741904;   // the tab of your existing waitlist (the number after gid= in the sheet URL)
+const ORDER_HEADERS = ["Timestamp", "Name", "Email", "Phone", "City", "Address", "Notes", "Quantity", "Total (PHP)", "GCash reference", "Status"];
 
 function doPost(e) {
   const p = (e && e.parameter) || {};
@@ -12,14 +13,15 @@ function doPost(e) {
   try {
     const ss = SpreadsheetApp.getActiveSpreadsheet();
     if (p.type === "order") {
-      const sh = getSheet_(ss, "Orders", ORDER_HEADERS);
+      const sh = getOrdersSheet_(ss);
       sh.appendRow([new Date(), p.name, p.email, p.phone, p.city, p.address, p.notes, p.quantity, p.total, p.gcash_ref, "Pending verification"]);
     } else if (p.type === "signup") {
       const email = String(p.email || "").trim().toLowerCase();
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return out_("invalid email");
-      const sh = getSheet_(ss, "Signups", SIGNUP_HEADERS);
-      const existing = sh.getLastRow() > 1 ? sh.getRange(2, 2, sh.getLastRow() - 1, 1).getValues().flat() : [];
-      if (existing.indexOf(email) === -1) sh.appendRow([new Date(), email, p.source || ""]);
+      const sh = getWaitlistSheet_(ss);
+      // Columns: A = Timestamp, B = Email (same as your earlier responses)
+      const existing = sh.getLastRow() > 1 ? sh.getRange(2, 2, sh.getLastRow() - 1, 1).getValues().flat().map(v => String(v).trim().toLowerCase()) : [];
+      if (existing.indexOf(email) === -1) sh.appendRow([new Date(), email]);
     } else {
       return out_("unknown type");
     }
@@ -31,10 +33,18 @@ function doPost(e) {
 
 function doGet() { return out_("Kosmokusina sheet endpoint is running"); }
 
-function getSheet_(ss, name, headers) {
-  let sh = ss.getSheetByName(name);
-  if (!sh) sh = ss.insertSheet(name);
-  if (sh.getLastRow() === 0) { sh.appendRow(headers); sh.setFrozenRows(1); }
+function getWaitlistSheet_(ss) {
+  const found = ss.getSheets().filter(s => s.getSheetId() === WAITLIST_GID)[0];
+  if (found) return found;
+  let sh = ss.getSheetByName("Signups") || ss.insertSheet("Signups");   // fallback if the tab was renamed or deleted
+  if (sh.getLastRow() === 0) { sh.appendRow(["Timestamp", "Email"]); sh.setFrozenRows(1); }
+  return sh;
+}
+
+function getOrdersSheet_(ss) {
+  let sh = ss.getSheetByName("Orders");
+  if (!sh) sh = ss.insertSheet("Orders");
+  if (sh.getLastRow() === 0) { sh.appendRow(ORDER_HEADERS); sh.setFrozenRows(1); }
   return sh;
 }
 
